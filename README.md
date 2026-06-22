@@ -10,14 +10,14 @@ work-orders grounded in real documents and past incidents.
 > *retrieved real documents*, instead of from memory — so answers stay grounded, citable,
 > and don't hallucinate.
 
-Both notebooks are written for **beginners**: every concept, abbreviation, library, and
-chart is explained, and each ends with a glossary.
+The notebook is written for **beginners**: every concept, abbreviation, library, and chart
+is explained, with a glossary at the end. It teaches RAG once, then builds **both** RAG
+patterns on the same engine.
 
 ## ▶ Open in Colab
 | Notebook | What it teaches | |
 |---|---|---|
-| **[`document_rag.ipynb`](notebooks/document_rag.ipynb)** | RAG over maintenance manuals / FMEA / work-orders → grounded answers | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gauravs19/iiot-ai-rag/blob/main/notebooks/document_rag.ipynb) |
-| **[`case_based_rag.ipynb`](notebooks/case_based_rag.ipynb)** | Find similar *past incidents* by their sensor signature (vectors that aren't text) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gauravs19/iiot-ai-rag/blob/main/notebooks/case_based_rag.ipynb) |
+| **[`rag_for_predictive_maintenance.ipynb`](notebooks/rag_for_predictive_maintenance.ipynb)** | RAG from zero → **Pattern A** (document RAG over manuals/FMEA/work-orders) → **Pattern B** (case-based RAG over sensor signatures) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gauravs19/iiot-ai-rag/blob/main/notebooks/rag_for_predictive_maintenance.ipynb) |
 
 `Runtime → Run all`. The first cell clones the repo and installs dependencies.
 
@@ -30,18 +30,19 @@ chart is explained, and each ends with a glossary.
 - **The LLM is key-optional**: without an `ANTHROPIC_API_KEY` you get a clear *templated*
   answer from the retrieved text; add a key for a fluent Claude-written response.
 
-## The two RAG patterns
-| Pattern | Notebook | "Documents" are… | Query is… |
-|---|---|---|---|
-| **A · Document RAG** | `document_rag` | text passages → embeddings | a typed question |
-| **B · Case-based RAG** | `case_based_rag` | past incidents → sensor signatures | the current sensor reading |
+## The two RAG patterns (both in the one notebook)
+| Pattern | "Documents" are… | Query is… |
+|---|---|---|
+| **A · Document RAG** | text passages → embeddings | a typed question |
+| **B · Case-based RAG** | past incidents → sensor signatures | the current sensor reading |
 
-Same retrieval engine (cosine similarity in a vector store) — only the vectors differ.
+Same retrieval engine (cosine similarity in a vector store) — only the vectors differ,
+which is exactly why they live in one notebook.
 
 ## Project layout
 ```
 iiot-ai-rag/
-├── notebooks/                 # 2 beginner notebooks, Colab-ready
+├── notebooks/                 # 1 beginner notebook (both RAG patterns), Colab-ready
 ├── src/
 │   ├── knowledge_base.py      # synthetic manuals/FMEA/work-orders + incident DB
 │   ├── embeddings.py          # text → vectors (sentence-transformers / TF-IDF)
