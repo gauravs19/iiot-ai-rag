@@ -1,0 +1,21 @@
+# Core
+numpy>=1.26
+pandas>=2.1
+
+# Embeddings (local, free) — turns text/state into vectors
+sentence-transformers>=2.6
+
+# Vector store (local, zero-setup). Supabase/pgvector is an optional extra below.
+chromadb>=0.5
+
+# LLM generation (optional — notebook runs without a key, using a templated answer)
+anthropic>=0.39
+
+# Viz / notebooks
+matplotlib>=3.8
+scikit-learn>=1.4      # cosine similarity, dimensionality reduction for plots
+jupyter>=1.0
+
+# --- Optional: Supabase + pgvector (uncomment to use the hosted vector DB) ---
+# supabase>=2.6
+# psycopg2-binary>=2.9
